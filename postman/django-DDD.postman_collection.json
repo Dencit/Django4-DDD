@@ -1,0 +1,330 @@
+{
+	"info": {
+		"_postman_id": "58f3bcef-d4af-44fa-b404-e232a2111554",
+		"name": "django-DDD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "1907620",
+		"_collection_link": "https://blue-shadow-7517.postman.co/workspace/LIB~e0caa0d3-8b5c-4a7f-bf60-c5841a606113/collection/1907620-58f3bcef-d4af-44fa-b404-e232a2111554?action=share&source=collection_link&creator=1907620"
+	},
+	"item": [
+		{
+			"name": "demo",
+			"item": [
+				{
+					"name": "示例-新增",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "abcd",
+									"type": "text"
+								},
+								{
+									"key": "mobile",
+									"value": "18588891945",
+									"type": "text"
+								},
+								{
+									"key": "sex",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/demo/sample/save",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"demo",
+								"sample",
+								"save"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "示例-更新",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "mocking",
+									"type": "text"
+								},
+								{
+									"key": "mobile",
+									"value": "18588891945",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/demo/sample/update/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"demo",
+								"sample",
+								"update",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "示例-删除",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{base_url}}/demo/sample/delete/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"demo",
+								"sample",
+								"delete",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "示例-详情",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/demo/sample/read?_time=1&id=1&_include=user,users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"demo",
+								"sample",
+								"read"
+							],
+							"query": [
+								{
+									"key": "_time",
+									"value": "1"
+								},
+								{
+									"key": "id",
+									"value": "1"
+								},
+								{
+									"key": "_include",
+									"value": "user,users"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "示例-列表-筛选",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/demo/sample/index?_time=1&name=haha",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"demo",
+								"sample",
+								"index"
+							],
+							"query": [
+								{
+									"key": "_time",
+									"value": "1"
+								},
+								{
+									"key": "_search",
+									"value": "def",
+									"disabled": true
+								},
+								{
+									"key": "id",
+									"value": "1,2,3",
+									"disabled": true
+								},
+								{
+									"key": "name",
+									"value": "haha"
+								},
+								{
+									"key": "mobile",
+									"value": "185*",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "示例-列表-关联查询",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/demo/sample/index?_time=1&_include=user,users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"demo",
+								"sample",
+								"index"
+							],
+							"query": [
+								{
+									"key": "_time",
+									"value": "1"
+								},
+								{
+									"key": "_include",
+									"value": "user,users"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "示例-列表-扩展查询",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/demo/sample/index?_time=1&_extend=user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"demo",
+								"sample",
+								"index"
+							],
+							"query": [
+								{
+									"key": "_time",
+									"value": "1"
+								},
+								{
+									"key": "_extend",
+									"value": "user"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "示例-列表-排序",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/demo/sample/index?_sort=-id,name",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"demo",
+								"sample",
+								"index"
+							],
+							"query": [
+								{
+									"key": "_time",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "_sort",
+									"value": "-id,name"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "示例-列表-翻页",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/demo/sample/index?_page=1&_page_size=2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"demo",
+								"sample",
+								"index"
+							],
+							"query": [
+								{
+									"key": "_time",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "_pagination",
+									"value": "false",
+									"disabled": true
+								},
+								{
+									"key": "_page",
+									"value": "1"
+								},
+								{
+									"key": "_page_size",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
